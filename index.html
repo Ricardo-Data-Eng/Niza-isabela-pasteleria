@@ -12,14 +12,8 @@
 <link rel="stylesheet" href="css/styles.css">
 
 
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QT5RQNE6CK"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-QT5RQNE6CK');
-</script>
+<!-- Consentimiento y medición -->
+<script defer src="js/consentimiento.js"></script>
 
 <meta property="og:title" content="Niza Isabela Pastelería — Amecameca">
 <meta property="og:description" content="Pasteles para cada ocasión, hechos con calma. Catálogo, pasteles personalizados y cursos de repostería en Amecameca, México.">
@@ -52,11 +46,17 @@
   <div>
     <div class="eyebrow hero-anim-item">Amecameca · Pastelería</div>
     <h1 class="hero-anim-item">Pasteles para cada <em>ocasión</em>, hechos con calma</h1>
-    <p class="hero-anim-item">Elige entre nuestro catálogo listo para pedir, o diseña con nosotros el pastel que tienes en mente. Tú decides cómo.</p>
-    <div class="cta-row hero-anim-item">
-      <a class="btn btn-primary" href="catalogo.html">Ver catálogo</a>
-      <a class="btn btn-outline" href="cotizacion.html">Diseñar mi pastel</a>
-    </div>
+    <p class="hero-anim-item">
+      Descubre nuestros pasteles y productos de repostería,
+      preparados con dedicación para cada ocasión.
+      Elige tus favoritos y realiza tu pedido en línea.
+    </p>
+
+   <div class="cta-row hero-anim-item">
+    <a class="btn btn-primary" href="catalogo.html">
+      Ver catálogo
+    </a>
+   </div>
   </div>
   
   <div class="photo-block hero-anim-item" id="hero-photo-dinamico"></div>
@@ -69,14 +69,25 @@
 </div>
 
 <div class="categories fade-scroll-section">
+
   <a class="cat-card a" href="catalogo.html">
-    <div><div class="cat-label">Catálogo fijo</div><h3>Compra y recibe</h3></div>
+    <div>
+      <div class="cat-label">Catálogo fijo</div>
+      <h3>Compra y recibe</h3>
+    </div>
     <div class="arrow">→</div>
   </a>
-  <a class="cat-card b" href="cotizacion.html">
-    <div><div class="cat-label">Personalizados</div><h3>Diseña tu pastel</h3></div>
-    <div class="arrow">→</div>
-  </a>
+
+  <div class="cat-card b">
+    <div>
+      <div class="cat-label">Pasteles personalizados</div>
+      <h3>Cotizaciones temporalmente suspendidas</h3>
+      <p style="font-size:12px; margin-top:10px;">
+        Próximamente volveremos a recibir solicitudes.
+      </p>
+    </div>
+  </div>
+
 </div>
 
 <div class="about fade-scroll-section">

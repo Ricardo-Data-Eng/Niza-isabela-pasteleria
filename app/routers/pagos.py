@@ -15,8 +15,6 @@ from ..database import get_db
 
 router = APIRouter(prefix="/api/pagos", tags=["Pagos"])
 
-print("TOKEN CARGADO:", os.getenv("MERCADOPAGO_ACCESS_TOKEN")[:15] if os.getenv("MERCADOPAGO_ACCESS_TOKEN") else "NO ENCONTRADO")
-
 sdk = mercadopago.SDK(os.getenv("MERCADOPAGO_ACCESS_TOKEN"))
 
 # URL base del frontend, para las páginas de retorno tras el pago.

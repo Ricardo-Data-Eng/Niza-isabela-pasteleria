@@ -9,5 +9,5 @@ bcrypt==4.0.1
 python-jose[cryptography]==3.3.0
 python-multipart==0.0.9
 azure-storage-blob
-sendgrid
 mercadopago
+resend==2.19.0

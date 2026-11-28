@@ -8,3 +8,11 @@ Multimedia/
 *.mov
 *.mp4
 *.avi
+
+# Variables de entorno privadas
+.env
+.env.*
+!.env.example
+
+# Códigos de recuperación
+twilio_2FA_recovery_code.txt

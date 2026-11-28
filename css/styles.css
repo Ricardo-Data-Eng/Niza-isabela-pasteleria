@@ -685,3 +685,208 @@ nav.site-nav.scrolled{
 @media(max-width:900px){
   .ajustes-columnas{ grid-template-columns:1fr; }
 }
+
+
+/* ==========================================
+   NIZA ISABELA — CONSENTIMIENTO DE COOKIES
+   ========================================== */
+
+.niza-cookie-banner,
+.niza-cookie-banner * {
+  box-sizing: border-box;
+}
+
+.niza-cookie-banner {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 99999;
+
+  width: min(450px, calc(100vw - 32px));
+  padding: 25px;
+
+  background: #fffdee;
+  color: #392c2d;
+  border: 1px solid #eaded4;
+  border-radius: 20px;
+
+  box-shadow: 0 16px 55px rgba(60, 35, 40, 0.18);
+  font-family: Inter, sans-serif;
+}
+
+.niza-cookie-banner[hidden],
+.niza-cookie-options[hidden] {
+  display: none !important;
+}
+
+.niza-cookie-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.niza-cookie-symbol {
+  display: grid;
+  place-items: center;
+
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+
+  background: #f3e0d9;
+  border-radius: 50%;
+  font-size: 23px;
+}
+
+.niza-cookie-heading h2 {
+  margin: 0 0 4px;
+  color: #392c2d;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.niza-cookie-heading small {
+  color: #8f5266;
+  font-size: 11px;
+}
+
+.niza-cookie-banner p {
+  margin: 16px 0 10px;
+  color: #665957;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.niza-cookie-link {
+  color: #8f5266;
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+.niza-cookie-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.niza-cookie-actions button,
+#niza-save-cookies {
+  min-height: 42px;
+  padding: 11px;
+  border-radius: 10px;
+  font: 600 12px Inter, sans-serif;
+  cursor: pointer;
+}
+
+#niza-accept-cookies {
+  grid-column: 1 / -1;
+  color: white;
+  background: #8f5266;
+  border: 1px solid #8f5266;
+}
+
+#niza-reject-cookies,
+#niza-customize-cookies {
+  background: transparent;
+  color: #8f5266;
+  border: 1px solid #cfadba;
+}
+
+.niza-cookie-options {
+  margin-top: 15px;
+  padding: 14px;
+  background: white;
+  border: 1px solid #eaded4;
+  border-radius: 12px;
+}
+
+.niza-cookie-options label,
+.niza-cookie-required {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 13px;
+  color: #392c2d;
+  font-size: 12px;
+}
+
+.niza-cookie-required strong {
+  color: #8f5266;
+  font-size: 11px;
+}
+
+.niza-cookie-options input {
+  width: 18px;
+  height: 18px;
+  accent-color: #8f5266;
+}
+
+#niza-save-cookies {
+  width: 100%;
+  color: white;
+  background: #8f5266;
+  border: none;
+}
+
+.niza-cookie-trigger {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 99998;
+
+  padding: 10px 15px;
+  color: #6c4052;
+  background: #fffdee;
+
+  border: 1px solid #eaded4;
+  border-radius: 30px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, .1);
+
+  font: 500 12px Inter, sans-serif;
+  cursor: pointer;
+}
+
+.niza-cookie-banner button:focus-visible,
+.niza-cookie-trigger:focus-visible {
+  outline: 3px solid #8f5266;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .niza-cookie-banner {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    padding: 20px;
+  }
+
+  .niza-cookie-heading h2 {
+    font-size: 18px;
+  }
+
+  .niza-cookie-trigger {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .niza-cookie-banner {
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .niza-cookie-actions button {
+    min-height: 44px;
+  }
+
+  .niza-cookie-trigger {
+    min-height: 44px;
+  }
+}

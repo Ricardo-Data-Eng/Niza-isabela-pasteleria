@@ -1,43 +1,79 @@
+
 """
 utils/correo.py
-Módulo de envío de correos transaccionales vía SendGrid.
-Usado por: cotizaciones, pedidos, contacto (confirmación al cliente).
+Servicio de correos transaccionales de Niza Isabela.
+Proveedor: Resend.
 """
+
 import os
+import resend
 from dotenv import load_dotenv
-from sendgrid import SendGridAPIClient
-from sendgrid.helpers.mail import Mail
 
 load_dotenv()
 
-SENDGRID_API_KEY = os.getenv("SENDGRID_API_KEY")
-SENDGRID_FROM_EMAIL = os.getenv("SENDGRID_FROM_EMAIL")
+RESEND_API_KEY = os.getenv("RESEND_API_KEY")
+RESEND_FROM_EMAIL = os.getenv("RESEND_FROM_EMAIL")
+RESEND_FROM_NAME = os.getenv(
+    "RESEND_FROM_NAME",
+    "Niza Isabela Pastelería"
+)
 
 
-def enviar_correo(destinatario: str, asunto: str, contenido_html: str) -> bool:
+def enviar_correo(
+    destinatario: str,
+    asunto: str,
+    contenido_html: str
+) -> bool:
     """
-    Envía un correo vía SendGrid. Regresa True/False según el resultado,
-    y NUNCA lanza una excepción hacia arriba — un fallo de correo no debe
-    tumbar el flujo principal (crear cotización, pedido, etc.).
+    Envía correo mediante Resend.
+
+    True: el proveedor aceptó la solicitud.
+    False: hubo un fallo al intentar enviarla.
+
+    La entrega final debe comprobarse por separado.
     """
+
     if not destinatario:
+        print("[correo] Destinatario no proporcionado")
         return False
 
-    from sendgrid.helpers.mail import From
+    if not RESEND_API_KEY or not RESEND_FROM_EMAIL:
+        print("[correo] Configuración de Resend incompleta")
+        return False
 
-    mensaje = Mail(
-        from_email=From(SENDGRID_FROM_EMAIL, "Niza Isabela Pastelería"),
-        to_emails=destinatario,
-        subject=asunto,
-        html_content=contenido_html,
-    )
     try:
-        sg = SendGridAPIClient(SENDGRID_API_KEY)
-        response = sg.send(mensaje)
-        return response.status_code in (200, 201, 202)
-    except Exception as e:
-        print(f"[correo] Error al enviar a {destinatario}: {e}")
+        resend.api_key = RESEND_API_KEY
+
+        respuesta = resend.Emails.send({
+            "from": (
+                f"{RESEND_FROM_NAME} "
+                f"<{RESEND_FROM_EMAIL}>"
+            ),
+            "to": [destinatario],
+            "subject": asunto,
+            "html": contenido_html,
+        })
+
+        email_id = (
+            respuesta.get("id")
+            if isinstance(respuesta, dict)
+            else getattr(respuesta, "id", None)
+        )
+
+        if email_id:
+            print("[correo] Solicitud aceptada por Resend")
+            return True
+
+        print("[correo] Resend no devolvió ID de correo")
         return False
+
+    except Exception as error:
+        print(
+            "[correo] Error de envío:",
+            type(error).__name__
+        )
+        return False
+
 
 
 def _plantilla_base(titulo: str, cuerpo_html: str) -> str:

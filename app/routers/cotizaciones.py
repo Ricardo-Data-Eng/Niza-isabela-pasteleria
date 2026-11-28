@@ -3,6 +3,7 @@ routers/cotizaciones.py
 Endpoint del formulario de cotización — pasteles personalizados.
 No procesa pago; solo registra la solicitud y valida días mínimos de anticipación.
 """
+import os
 from datetime import date, timedelta
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
@@ -25,16 +26,31 @@ def dias_minimos_anticipacion(db: Session) -> int:
     return int(config.valor) if config else 3
 
 
+
 @router.post("/", response_model=schemas.CotizacionOut)
 def crear_cotizacion(
     datos: schemas.CotizacionCreate,
     db: Session = Depends(get_db),
-    usuario_actual: models.Usuario | None = Depends(security.get_current_user_opcional),
+    usuario_actual: models.Usuario | None = Depends(
+        security.get_current_user_opcional
+    ),
 ):
+    # Suspensión temporal de nuevas cotizaciones
+    cotizaciones_habilitadas = os.getenv(
+        "COTIZACIONES_HABILITADAS", "true"
+    ).strip().lower()
+
+    if cotizaciones_habilitadas in ("false", "0", "no"):
+        raise HTTPException(
+            status_code=503,
+            detail="Las cotizaciones están temporalmente suspendidas."
+        )
+
+    # Validaciones originales
     minimo = dias_minimos_anticipacion(db)
+
     if datos.fecha_deseada < date.today() + timedelta(days=minimo):
-        # No se bloquea la solicitud (Niza decide si puede cumplirla),
-        # pero el front-end ya avisó al cliente con la misma regla.
+        # No se bloquea la solicitud por anticipación.
         pass
 
     nueva = models.Cotizacion(
@@ -53,6 +69,7 @@ def crear_cotizacion(
         email_cliente=datos.email_cliente,
         estado="nueva",
     )
+
     db.add(nueva)
     db.commit()
     db.refresh(nueva)

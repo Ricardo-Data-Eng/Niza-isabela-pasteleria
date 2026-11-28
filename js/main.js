@@ -6,14 +6,34 @@
 /* ---------- Conexión con el backend ----------
    Cambia esta URL cuando despliegues el backend en Azure
    (ej. https://niza-isabela-api.azurewebsites.net) */
+/* ---------- Conexión con el backend ---------- */
 const API_BASE_URL = (function () {
   const host = window.location.hostname;
-  if (host.includes('calm-moss-0afca6010') || host.includes('nizaisabelapasteleria.com')) {
-    // Sitio de producción real (Isabela) — Azure o dominio propio
-    return 'https://niza-isabela-api-2004-f2ehctb0cugddvfy.centralus-01.azurewebsites.net';
+
+  const API_PROD =
+    'https://niza-isabela-api-2004-f2ehctb0cugddvfy.centralus-01.azurewebsites.net';
+
+  const API_TEST =
+    'https://niza-isabela-api-c9d8a3ghbddqe3hr.centralus-01.azurewebsites.net';
+
+  // Producción: dominio de Niza Isabela
+  if (
+    host.includes('calm-moss-0afca6010') ||
+    host.includes('nizaisabelapasteleria.com')
+  ) {
+    return API_PROD;
   }
-  // Sitio de pruebas (tuyo) y entorno local
-  return 'https://niza-isabela-api-c9d8a3ghbddqe3hr.centralus-01.azurewebsites.net';
+
+  // Desarrollo local: VS Code + Live Server
+  if (
+    host === 'localhost' ||
+    host === '127.0.0.1'
+  ) {
+    return API_PROD;
+  }
+
+  // Otros entornos de pruebas
+  return API_TEST;
 })();
 /* ---------- Carrito de compras (localStorage) ---------- */
 const CART_KEY = 'niza_carrito';
@@ -253,9 +273,11 @@ function productCardHTML(p) {
   const precio = esFijo ? `$${Number(p.precio_base).toFixed(0)} MXN` : `Desde $${Number(p.precio_base).toFixed(0)} MXN`;
   const tamanos = (p.opciones || []).filter(o => o.tipo_opcion === 'tamaño');
   const linkAttrs = esFijo
-    ? `href="#" data-quickview data-id="${p.id}" data-price-num="${p.precio_base}" data-title="${p.nombre}" data-price="${precio}" data-desc="${p.descripcion || ''}" data-photo="${p.foto_url || ''}" data-opciones="${encodeURIComponent(JSON.stringify(tamanos))}" data-agotado="${p.agotado ? '1' : ''}"`
-    : `href="cotizacion.html?producto=${p.id}"`;
-  const linkText = esFijo ? 'Ver más →' : 'Cotizar →';
+  ? `href="#" data-quickview data-id="${p.id}" data-price-num="${p.precio_base}" data-title="${p.nombre}" data-price="${precio}" data-desc="${p.descripcion || ''}" data-photo="${p.foto_url || ''}" data-opciones="${encodeURIComponent(JSON.stringify(tamanos))}" data-agotado="${p.agotado ? '1' : ''}"`
+  : '';
+  const linkText = esFijo
+  ? 'Ver más →'
+  : 'Cotizaciones en pausa';
   const photoClass = esFijo ? 'card-photo' : 'card-photo alt';
   const badge = esFijo ? '' : '<span class="badge">Personalizable</span>';
   const badgeAgotado = p.agotado ? '<span class="badge" style="background:#4A3722; color:#fff;">Agotado</span>' : '';
@@ -264,7 +286,13 @@ function productCardHTML(p) {
       <div class="${photoClass}" style="${p.foto_url ? `background-image:url('${p.foto_url}'); background-size:cover; background-position:center;` : ''} ${p.agotado ? 'opacity:.55;' : ''}">${badgeAgotado}${p.foto_url ? '' : badge + 'FOTO — ' + p.nombre}</div>
       <h4>${p.nombre}</h4>
       <div class="price">${precio}</div>
-      <a class="link" ${linkAttrs}>${linkText}</a>
+      ${esFijo
+        ? `<a class="link" ${linkAttrs}>${linkText}</a>`
+        : `<span class="link"
+          style="opacity:0.65; cursor:default;">
+          ${linkText}
+        </span>`
+      }
     </div>`;
 }
 
