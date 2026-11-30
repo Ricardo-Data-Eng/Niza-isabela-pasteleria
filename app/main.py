@@ -5,6 +5,7 @@ Punto de entrada de la API. Arranca con:
 """
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from .routers import pagos_firmados_v2
 
 
 from .routers import productos, cursos, cotizaciones, pedidos, configuracion, auth, contacto, sucursales, reportes, pagos, uploads, resenas
@@ -33,6 +34,7 @@ app.include_router(contacto.router)
 app.include_router(sucursales.router)
 app.include_router(reportes.router)
 app.include_router(pagos.router)
+app.include_router(pagos_firmados_v2.router)
 app.include_router(uploads.router)
 app.include_router(resenas.router)
 

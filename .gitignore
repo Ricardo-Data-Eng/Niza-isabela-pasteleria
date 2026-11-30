@@ -16,3 +16,5 @@ Multimedia/
 
 # Códigos de recuperación
 twilio_2FA_recovery_code.txt
+# Frontend build output
+frontend_dist/

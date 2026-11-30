@@ -47,25 +47,70 @@ function saveCart(cart) {
   actualizarContadorCarrito();
 }
 
+
 function addToCart(item) {
   const cart = getCart();
+
   if (item.tipo === 'curso') {
-    const yaEsta = cart.find(i => i.tipo === 'curso' && i.curso_id === item.curso_id);
+    const yaEsta = cart.find(
+      i => i.tipo === 'curso' &&
+           i.curso_id === item.curso_id
+    );
+
     if (yaEsta) {
-      mostrarToastCarrito(`${item.nombre} ya está en tu carrito`);
+      mostrarToastCarrito(
+        `${item.nombre} ya está en tu carrito`
+      );
       return;
     }
+
     cart.push(item);
   } else {
-    const existente = cart.find(i => i.tipo !== 'curso' && i.producto_id === item.producto_id && i.opcion_id === item.opcion_id);
+    const existente = cart.find(
+      i => i.tipo !== 'curso' &&
+           i.producto_id === item.producto_id &&
+           i.opcion_id === item.opcion_id
+    );
+
     if (existente) {
       existente.cantidad += item.cantidad;
     } else {
       cart.push(item);
     }
   }
+
+  // Guardar el carrito antes de registrar el evento.
   saveCart(cart);
+
+  // Evento comercial de Meta Pixel.
+  const esCurso = item.tipo === 'curso';
+
+  const contentId = esCurso
+    ? `curso_${item.curso_id}`
+    : `producto_${item.producto_id}`;
+
+  const cantidad = Number(item.cantidad) || 1;
+  const precioUnitario = Number(item.precio_unitario);
+
+  if (
+    Number.isFinite(precioUnitario) &&
+    precioUnitario >= 0
+  ) {
+    window.NizaConsent?.trackMetaEvent?.(
+      "AddToCart",
+      {
+        content_ids: [contentId],
+        content_type: "product",
+        content_name: item.nombre,
+        value: Number(
+          (precioUnitario * cantidad).toFixed(2)
+        ),
+        currency: "MXN"
+      }
+    );
+  }
 }
+
 
 function removeFromCart(index) {
   const cart = getCart();
@@ -533,11 +578,49 @@ async function crearPedidoDesdeCarrito() {
     const prefRes = await authFetch(`${API_BASE_URL}/api/pagos/crear-preferencia/${pedido.id}`, {
       method: 'POST',
     });
-    if (!prefRes.ok) throw new Error('No se pudo generar el pago');
+    if (!prefRes.ok) {
+      throw new Error('No se pudo generar el pago');
+    }
+
     const preferencia = await prefRes.json();
 
+    if (!preferencia.init_point) {
+      throw new Error('Mercado Pago no devolvió el enlace de pago');
+    }
+
+    // Meta Pixel: inicio efectivo del checkout
+    const checkoutItems = cart.map(item => ({
+      id: item.tipo === 'curso'
+        ? `curso_${item.curso_id}`
+        : `producto_${item.producto_id}`,
+      quantity: Number(item.cantidad) || 1,
+      item_price: Number(item.precio_unitario) || 0
+    }));
+
+    const totalPedido = Number(pedido.total);
+
+    // Registrar únicamente si el backend devolvió un importe válido.
+    if (Number.isFinite(totalPedido) && totalPedido > 0) {
+      window.NizaConsent?.trackMetaEvent?.(
+        "InitiateCheckout",
+        {
+          content_ids: checkoutItems.map(item => item.id),
+          contents: checkoutItems,
+          content_type: "product",
+          num_items: checkoutItems.reduce(
+            (total, item) => total + item.quantity,
+            0
+          ),
+          value: Number(totalPedido.toFixed(2)),
+          currency: "MXN"
+        }
+      );
+    }
+
+    // Conservar el flujo original de Mercado Pago
     localStorage.removeItem(CART_KEY);
     window.location.href = preferencia.init_point;
+
   } catch (err) {
     alert('Hubo un error al procesar tu pedido. Verifica que hayas iniciado sesión.');
     boton.disabled = false;
@@ -699,6 +782,19 @@ function wireQuickViewLinks() {
       renderQvEstrellasInput();
 
       quickView.classList.add('open');
+
+      // Meta Pixel: visualización real del producto
+      const precioProducto = Number(quickView.dataset.precioNum);
+
+      if (Number.isFinite(precioProducto) && precioProducto >= 0) {
+        window.NizaConsent?.trackMetaEvent?.("ViewContent", {
+          content_ids: [`producto_${quickView.dataset.productoId}`],
+          content_type: "product",
+          content_name: quickView.dataset.nombre,
+          value: Number(precioProducto.toFixed(2)),
+          currency: "MXN"
+        });
+      }
     });
   });
 }
@@ -890,6 +986,19 @@ function wireCourseViewLinks() {
       courseView.dataset.nombre = link.dataset.title;
       courseView.dataset.precioNum = link.dataset.priceNum;
       courseView.classList.add('open');
+
+      // Meta Pixel: visualización real del curso
+      const precioCurso = Number(courseView.dataset.precioNum);
+
+      if (Number.isFinite(precioCurso) && precioCurso >= 0) {
+        window.NizaConsent?.trackMetaEvent?.("ViewContent", {
+          content_ids: [`curso_${courseView.dataset.cursoId}`],
+          content_type: "product",
+          content_name: courseView.dataset.nombre,
+          value: Number(precioCurso.toFixed(2)),
+          currency: "MXN"
+        });
+      }
     });
   });
 }

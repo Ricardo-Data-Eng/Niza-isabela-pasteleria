@@ -8,7 +8,7 @@ from sqlalchemy import (
     Column, String, Boolean, DateTime, Date, Numeric, Integer, Uuid, text,
     ForeignKey, func
 )
-from sqlalchemy.dialects.mssql import UNIQUEIDENTIFIER
+from sqlalchemy.dialects.mssql import UNIQUEIDENTIFIER, DATETIME2
 from sqlalchemy.orm import Mapped, relationship
 from .database import Base
 
@@ -186,3 +186,51 @@ class Resena(Base):
     comentario = Column(String(1000), nullable=False)
     estado = Column(String(12), nullable=False, default="pendiente")
     created_at = Column(DateTime, server_default=func.now())
+
+
+class PagoIntento(Base):
+    __tablename__ = "pago_intentos"
+
+    id = Column(
+        UNIQUEIDENTIFIER(as_uuid=False),
+        primary_key=True,
+        default=gen_uuid
+    )
+
+    pedido_id = Column(
+        UNIQUEIDENTIFIER(as_uuid=False),
+        ForeignKey("pedidos.id"),
+        nullable=False
+    )
+
+    preference_id = Column(String(150), nullable=True)
+    payment_id = Column(String(150), nullable=True)
+    clave_idempotencia = Column(String(100), nullable=True)
+
+    estado_mp = Column(
+        String(30),
+        nullable=False,
+        default="iniciado"
+    )
+
+    decision_interna = Column(
+        String(40),
+        nullable=False,
+        default="SIN_PROCESAR"
+    )
+
+    monto = Column(Numeric(10, 2), nullable=True)
+    moneda = Column(String(3), nullable=True)
+
+    created_at = Column(
+        DATETIME2(precision=7),
+        nullable=False,
+        server_default=func.sysutcdatetime()
+    )
+
+    updated_at = Column(
+        DATETIME2(precision=7),
+        nullable=False,
+        server_default=func.sysutcdatetime(),
+        onupdate=func.sysutcdatetime()
+    )

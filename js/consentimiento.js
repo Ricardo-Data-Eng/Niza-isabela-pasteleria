@@ -7,7 +7,7 @@
 
   // Pendiente: identificador real de Meta.
   // Mientras este vacío, el píxel NO se instalará.
-  const META_ID = "";
+  const META_ID = "2516173828792259";
 
   const PUBLIC_PAGES = new Set([
     "",
@@ -321,6 +321,25 @@
   window.NizaConsent = {
     getPreferences: () => consent
       ? { ...consent }
-      : null
+      : null,
+
+    trackMetaEvent: (eventName, parameters = {}) => {
+      // Nunca registrar eventos sin consentimiento.
+      if (
+        !consent?.marketing ||
+        !metaStarted ||
+        typeof window.fbq !== "function"
+      ) {
+        return false;
+      }
+
+      try {
+        window.fbq("track", eventName, parameters);
+        return true;
+      } catch (error) {
+        console.warn("No se pudo registrar el evento de Meta.");
+        return false;
+      }
+    }
   };
 })();

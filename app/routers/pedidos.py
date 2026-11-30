@@ -2,6 +2,7 @@
 routers/pedidos.py
 Endpoints de pedidos de catálogo fijo (pasteles ya definidos).
 """
+from decimal import Decimal
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from typing import List, Optional
@@ -26,7 +27,77 @@ def crear_pedido(
 ):
     """Requiere login — el pedido siempre se crea a nombre de quien tiene la sesión activa,
     nunca del usuario_id que venga en el body (evita que alguien haga pedidos a nombre de otro)."""
-    total = sum(item.precio_unitario * item.cantidad for item in datos.items)
+
+    # Los importes se obtienen desde Azure SQL, nunca del navegador.
+    total = Decimal("0.00")
+    items_validados = []
+
+    if not datos.items and not datos.cursos:
+        raise HTTPException(
+            status_code=400,
+            detail="El pedido debe contener al menos un artículo"
+        )
+
+    for item in datos.items:
+        if item.cantidad <= 0:
+            raise HTTPException(
+                status_code=400,
+                detail="La cantidad debe ser mayor que cero"
+            )
+
+        producto = db.query(models.Producto).filter(
+            models.Producto.id == item.producto_id
+        ).first()
+
+        if not producto or not producto.activo:
+            raise HTTPException(
+                status_code=400,
+                detail="Producto no disponible"
+            )
+
+        if producto.tipo != "fijo" or producto.agotado:
+            raise HTTPException(
+                status_code=400,
+                detail="Este producto no admite compras actualmente"
+            )
+
+        if producto.precio_base is None or producto.precio_base <= 0:
+            raise HTTPException(
+                status_code=400,
+                detail="El producto no tiene un precio válido"
+            )
+
+        if item.opcion_id:
+            opcion = db.query(models.ProductoOpcion).filter(
+                models.ProductoOpcion.id == item.opcion_id,
+                models.ProductoOpcion.producto_id == producto.id,
+                models.ProductoOpcion.tipo_opcion == "tamaño"
+            ).first()
+
+            if not opcion:
+                raise HTTPException(
+                    status_code=400,
+                    detail="La opción no pertenece al producto"
+                )
+
+            # No cobrar extras hasta definir su regla comercial.
+            if Decimal(str(opcion.precio_extra or 0)) != 0:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Esta opción requiere actualizar su precio"
+                )
+
+        precio_oficial = Decimal(str(producto.precio_base))
+
+        total += precio_oficial * item.cantidad
+
+        items_validados.append({
+            "producto_id": producto.id,
+            "opcion_id": item.opcion_id,
+            "cantidad": item.cantidad,
+            "precio_unitario": precio_oficial,
+        })
+
 
     cursos_info = []
     for curso_id in datos.cursos:
@@ -34,7 +105,7 @@ def crear_pedido(
         if not curso:
             raise HTTPException(status_code=404, detail=f"Curso {curso_id} no encontrado")
         precio_curso = calcular_precio_curso(curso).precio_final
-        total += precio_curso
+        total += Decimal(str(precio_curso))
         cursos_info.append((curso, precio_curso))
 
     pedido = models.Pedido(
@@ -49,14 +120,14 @@ def crear_pedido(
     db.add(pedido)
     db.flush()  # obtiene pedido.id antes del commit
 
-    for item in datos.items:
+    for item in items_validados:
         db.add(models.PedidoItem(
-            pedido_id=pedido.id,
-            producto_id=item.producto_id,
-            opcion_id=item.opcion_id,
-            cantidad=item.cantidad,
-            precio_unitario=item.precio_unitario,
-        ))
+        pedido_id=pedido.id,
+        producto_id=item["producto_id"],
+        opcion_id=item["opcion_id"],
+        cantidad=item["cantidad"],
+        precio_unitario=item["precio_unitario"],
+    ))
 
     for curso, precio_curso in cursos_info:
         db.add(models.CompraCurso(
