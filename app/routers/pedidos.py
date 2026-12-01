@@ -144,7 +144,7 @@ def crear_pedido(
     if usuario_actual.email:
         enviar_correo(
             destinatario=usuario_actual.email,
-            asunto="¡Gracias por tu pedido! — Niza Isabela",
+            asunto="Pedido registrado - Pendiente de pago | Niza Isabela",
             contenido_html=correo_confirmacion_pedido(
                 nombre=usuario_actual.nombre,
                 pedido_id=pedido.id,
@@ -157,7 +157,7 @@ def crear_pedido(
     if correo_isabela:
         enviar_correo(
             destinatario=correo_isabela,
-            asunto="Nuevo pedido recibido — Niza Isabela",
+            asunto="Nuevo pedido pendiente de pago | Niza Isabela",
             contenido_html=correo_notificacion_nuevo_pedido(
                 nombre=usuario_actual.nombre,
                 pedido_id=pedido.id,

@@ -108,18 +108,41 @@ def correo_confirmacion_cotizacion(nombre: str, tamano: str, sabor: str, fecha_d
     return _plantilla_base("¡Recibimos tu solicitud! 🎂", cuerpo)
 
 
+def _entrega_pedido(tipo_entrega):
+    if tipo_entrega == "digital":
+        return "Curso digital"
+    if tipo_entrega == "recoger":
+        return "Recoger en sucursal"
+    return "Entrega a domicilio"
+
+
 def correo_confirmacion_pedido(nombre: str, pedido_id: str, total: float, tipo_entrega: str) -> str:
-    entrega_texto = "Recoger en sucursal" if tipo_entrega == "recoger" else "Entrega a domicilio"
+    from html import escape
+
+    entrega = _entrega_pedido(tipo_entrega)
+    nombre = escape(str(nombre))
+    folio = escape(str(pedido_id)[:8])
+
+    siguiente = (
+        "Una vez confirmado tu pago, podrás acceder al contenido desde la sección Mis cursos."
+        if tipo_entrega == "digital"
+        else "Te avisaremos conforme avance tu pedido una vez confirmado el pago."
+    )
+
     cuerpo = f"""
       <p>Hola {nombre},</p>
-      <p>Tu pedido <b>#{pedido_id[:8]}</b> fue registrado correctamente.</p>
+      <p>Tu pedido fue registrado correctamente.</p>
       <ul>
-        <li><b>Total:</b> ${total:.0f} MXN</li>
-        <li><b>Entrega:</b> {entrega_texto}</li>
+        <li><b>Pedido:</b> #{folio}</li>
+        <li><b>Total pendiente:</b> ${total:.2f} MXN</li>
+        <li><b>Entrega:</b> {entrega}</li>
+        <li><b>Estado:</b> Pendiente de pago</li>
       </ul>
-      <p>Te avisaremos conforme tu pedido avance de estado. ¡Gracias por tu compra!</p>
+      <p>{siguiente}</p>
+      <p>Gracias por elegir Niza Isabela.</p>
     """
-    return _plantilla_base("¡Gracias por tu pedido! 🧁", cuerpo)
+    return _plantilla_base("¡Recibimos tu pedido!", cuerpo)
+
 
 
 def correo_confirmacion_contacto(nombre: str) -> str:
@@ -147,18 +170,26 @@ def correo_notificacion_nueva_cotizacion(nombre: str, telefono: str, tamano: str
 
 
 def correo_notificacion_nuevo_pedido(nombre: str, pedido_id: str, total: float, tipo_entrega: str) -> str:
-    entrega_texto = "Recoger en sucursal" if tipo_entrega == "recoger" else "Entrega a domicilio"
+    from html import escape
+
+    entrega = _entrega_pedido(tipo_entrega)
+    nombre = escape(str(nombre))
+    folio = escape(str(pedido_id)[:8])
+
     cuerpo = f"""
-      <p>Se recibió un nuevo pedido:</p>
+      <p>Se registró un nuevo pedido en la tienda:</p>
       <ul>
         <li><b>Cliente:</b> {nombre}</li>
-        <li><b>Pedido:</b> #{pedido_id[:8]}</li>
-        <li><b>Total:</b> ${total:.0f} MXN</li>
-        <li><b>Entrega:</b> {entrega_texto}</li>
+        <li><b>Pedido:</b> #{folio}</li>
+        <li><b>Total pendiente:</b> ${total:.2f} MXN</li>
+        <li><b>Entrega:</b> {entrega}</li>
+        <li><b>Estado:</b> Pendiente de pago</li>
       </ul>
-      <p>Revisa el panel admin para ver el detalle completo.</p>
+      <p>Este pedido todavía no representa una venta confirmada.</p>
+      <p>Verifica el estado del pago en el panel administrativo.</p>
     """
-    return _plantilla_base("Nuevo pedido recibido 🧁", cuerpo)
+    return _plantilla_base("Nuevo pedido pendiente de pago", cuerpo)
+
 
 
 def correo_notificacion_nueva_duda(nombre: str, correo: str, mensaje: str) -> str:
