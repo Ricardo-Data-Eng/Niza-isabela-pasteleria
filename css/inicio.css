@@ -76,3 +76,93 @@
   .niza-home-main .nh-cta { gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .niza-home-main .nh-course { transition: none; } }
+
+/* ===== CIERRE DEL INICIO ===== */
+
+.niza-home-main .nh-notice {
+  margin-top: 22px;
+  margin-bottom: 12px;
+  padding: 12px 18px;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--blush);
+  border-top: 1px solid var(--line);
+  padding: 0;
+}
+
+.site-footer .footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 34px 32px 26px;
+  gap: 36px;
+}
+
+.site-footer h5 {
+  color: var(--accent-deep);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+.site-footer p,
+.site-footer a:not(.logo) {
+  color: #6F5A49;
+}
+
+.site-footer .footer-simple {
+  border-top: 1px solid var(--line);
+  padding: 18px 20px;
+  margin: 0;
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .site-footer .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 28px 22px;
+  }
+
+  #resenas-destacadas-wrap {
+    padding: 28px 20px;
+  }
+}
+
+
+/* Titulo de resenas */
+#resenas-destacadas-wrap .eyebrow {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: var(--accent-deep);
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  #resenas-destacadas-wrap .eyebrow {
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    margin-bottom: 22px;
+  }
+}
+
+/* Ornamento dorado para el titulo de resenas */
+#resenas-destacadas-wrap .eyebrow::after {
+  content: "";
+  display: block;
+  width: 150px;
+  height: 22px;
+  margin: 12px auto 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 22'%3E%3Cpath d='M5 11 H68 M112 11 H175' stroke='%23B8862E' stroke-width='.8'/%3E%3Cpath d='M90 3 Q90 11 98 11 Q90 11 90 19 Q90 11 82 11 Q90 11 90 3Z' fill='%23B8862E'/%3E%3Ccircle cx='75' cy='11' r='1.8' fill='%23B8862E'/%3E%3Ccircle cx='105' cy='11' r='1.8' fill='%23B8862E'/%3E%3C/svg%3E") center no-repeat;
+  background-size: contain;
+}
+
+@media (max-width: 700px) {
+  #resenas-destacadas-wrap .eyebrow::after {
+    width: 120px;
+    margin-top: 10px;
+  }
+}
