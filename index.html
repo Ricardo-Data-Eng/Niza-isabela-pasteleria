@@ -10,13 +10,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/inicio.css">
 
 
 <!-- Consentimiento y medición -->
 <script defer src="js/consentimiento.js"></script>
 
 <meta property="og:title" content="Niza Isabela Pastelería — Amecameca">
-<meta property="og:description" content="Pasteles para cada ocasión, hechos con calma. Catálogo, pasteles personalizados y cursos de repostería en Amecameca, México.">
+<meta property="og:description" content="Aprende repostería a tu ritmo con los recetarios digitales de Niza Isabela. Pastelería artesanal en Amecameca, México.">
 <meta property="og:image" content="https://nizaisabelastorage.blob.core.windows.net/archivos-publicos/imagen/cb1ed97c-2743-49a3-89d3-b841907a7823.png">
 <meta property="og:url" content="https://www.nizaisabelapasteleria.com">
 <meta property="og:type" content="website">
@@ -42,64 +43,68 @@
   </div>
 </nav>
 
-<section class="hero fade-scroll-section">
-  <div>
-    <div class="eyebrow hero-anim-item">Amecameca · Pastelería</div>
-    <h1 class="hero-anim-item">Pasteles para cada <em>ocasión</em>, hechos con calma</h1>
-    <p class="hero-anim-item">
-      Descubre nuestros pasteles y productos de repostería,
-      preparados con dedicación para cada ocasión.
-      Elige tus favoritos y realiza tu pedido en línea.
-    </p>
-
-   <div class="cta-row hero-anim-item">
-    <a class="btn btn-primary" href="catalogo.html">
-      Ver catálogo
-    </a>
-   </div>
-  </div>
-  
-  <div class="photo-block hero-anim-item" id="hero-photo-dinamico"></div>
-</section>
-
-<div class="divider">
-  <svg viewBox="0 0 120 40" fill="none">
-    <path d="M2 20 C 30 5, 45 35, 60 20 S 95 5, 118 20" stroke="#B8862E" stroke-width="1.4" stroke-linecap="round"/>
-  </svg>
-</div>
-
-<div class="categories fade-scroll-section">
-
-  <a class="cat-card a" href="catalogo.html">
-    <div>
-      <div class="cat-label">Catálogo fijo</div>
-      <h3>Compra y recibe</h3>
+<main class="niza-home-main">
+  <section class="hero nh-hero" aria-labelledby="nh-title">
+    <div class="nh-hero-copy">
+      <div class="eyebrow">Niza Isabela · Repostería digital</div>
+      <h1 id="nh-title">El arte de crear momentos <em>deliciosos.</em></h1>
+      <p>Descubre nuestras recetas, aprende nuevas técnicas y crea postres increíbles desde la comodidad de tu cocina.</p>
+      <div class="cta-row nh-cta">
+        <a class="btn btn-primary" href="cursos.html">Explorar cursos <span aria-hidden="true">→</span></a>
+        <a class="btn btn-outline" href="nosotros.html">Conócenos</a>
+      </div>
+      <p class="nh-hero-note" id="nh-precio-desde">Recetarios digitales · Aprende a tu ritmo</p>
     </div>
-    <div class="arrow">→</div>
-  </a>
+    <div class="photo-block nh-hero-photo" id="hero-photo-dinamico" role="img" aria-label="Repostería artesanal de Niza Isabela"></div>
+  </section>
 
-  <div class="cat-card b">
-    <div>
-      <div class="cat-label">Pasteles personalizados</div>
-      <h3>Cotizaciones temporalmente suspendidas</h3>
-      <p style="font-size:12px; margin-top:10px;">
-        Próximamente volveremos a recibir solicitudes.
-      </p>
+  <section class="nh-benefits" aria-label="Beneficios de nuestros cursos">
+    <div class="nh-benefits-inner">
+      <div class="nh-benefit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-3-3-7-3-10-2v14c4-1 7 0 10 2 3-2 6-3 10-2V5c-3-1-7-1-10 2v14"/></svg>
+        <div><h2>Recetarios digitales</h2><p>Recetas paso a paso</p></div>
+      </div>
+      <div class="nh-benefit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <div><h2>Aprende a tu ritmo</h2><p>Desde cualquier lugar</p></div>
+      </div>
+      <div class="nh-benefit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 4 8 8 11 4-3 8-6 8-11V5l-8-3Z"/><path d="m8 12 3 3 5-6"/></svg>
+        <div><h2>Compra segura</h2><p>Con Mercado Pago</p></div>
+      </div>
     </div>
-  </div>
+  </section>
 
-</div>
-
-<div class="about fade-scroll-section">
-  <div class="about-inner">
-    <div class="about-photo" id="about-photo-dinamico"></div>
-    <div>
-      <h2>Hecho a mano, en Amecameca</h2>
-      <p>Niza Isabela nace del gusto por hacer pasteles que se sienten personales — ya sea uno de nuestros clásicos o uno diseñado contigo, pieza por pieza, en nuestras dos sucursales.</p>
-      <a class="btn btn-outline" href="nosotros.html">Conoce nuestra historia</a>
+  <section class="nh-featured" aria-labelledby="nh-courses-title">
+    <div class="nh-section-head">
+      <div class="eyebrow">Aprende con nosotros</div>
+      <h2 id="nh-courses-title">Tu próxima receta favorita</h2>
+      <p>Pequeños secretos para grandes resultados.</p>
     </div>
-  </div>
-</div>
+    <div class="nh-course-grid" id="nh-cursos" aria-live="polite" aria-busy="true">
+      <p class="nh-status">Cargando nuestros cursos…</p>
+    </div>
+    <noscript><p class="nh-status">Consulta nuestros cursos en el catálogo de cursos digitales.</p></noscript>
+    <div class="nh-all-courses"><a class="btn btn-primary" href="cursos.html">Ver todos los cursos <span aria-hidden="true">→</span></a></div>
+  </section>
+
+  <section class="about nh-about" aria-labelledby="nh-about-title">
+    <div class="about-inner nh-about-inner">
+      <div class="about-photo nh-about-photo" id="about-photo-dinamico" role="img" aria-label="Creaciones de Niza Isabela"></div>
+      <div>
+        <div class="eyebrow">Nuestra esencia</div>
+        <h2 id="nh-about-title">Hecho a mano, en Amecameca.</h2>
+        <p>Compartimos nuestra pasión por la repostería a través de nuestras creaciones y recetas. Cada detalle nace del gusto por hacer las cosas con calma y dedicación.</p>
+        <div class="cta-row"><a class="btn btn-outline" href="nosotros.html">Conoce nuestra historia</a><a class="nh-text-link" href="catalogo.html">Ver catálogo de pasteles →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="nh-notice" aria-label="Aviso de cotizaciones">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+    <div><strong>Pasteles personalizados</strong><p>Las cotizaciones están temporalmente suspendidas. Gracias por tu comprensión.</p></div>
+  </aside>
+</main>
 
 <div class="resenas-section" id="resenas-destacadas-wrap" style="display:none;">
   <div class="eyebrow" style="text-align:center;">Lo que dicen nuestros clientes</div>
@@ -154,6 +159,7 @@
   </div>
 </div>
 <script src="js/main.js"></script>
+<script defer src="js/inicio.js"></script>
 <script src="js/animations.js"></script>
 </body>
 </html>
